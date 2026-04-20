@@ -1,0 +1,32 @@
+---
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<style>
+			body { font-family: sans-serif; margin: 0; line-height: 1.6; color: #333; }
+			nav { background: #003366; padding: 1rem; color: white; display: flex; gap: 20px; }
+			nav a { color: white; text-decoration: none; font-weight: bold; }
+			.container { max-width: 900px; margin: auto; padding: 2rem; }
+			footer { text-align: center; padding: 2rem; background: #f4f4f4; margin-top: 2rem; }
+		</style>
+	</head>
+	<body>
+		<nav>
+			<div style="font-weight:900">Dr. Justin Loloi</div>
+			<a href="/">Home</a>
+		</nav>
+		<div class="container">
+			<slot />
+		</div>
+		<footer>
+			<p>&copy; {new Date().getFullYear()} Justin Loloi, MD - Urology Subspecialist</p>
+		</footer>
+	</body>
+</html>
